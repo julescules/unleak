@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unleak"
+dynamic = ["version"]
+description = "Find and scrub the API keys, passwords and tokens your AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, Copilot, Cline...) saved in plaintext on your disk."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "julescules" }]
+keywords = [
+  "security", "secrets", "secret-scanning", "ai-agents", "claude-code", "codex", "cursor",
+  "gemini-cli", "copilot", "llm", "privacy", "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/julescules/unleak"
+Issues = "https://github.com/julescules/unleak/issues"
+
+[project.scripts]
+unleak = "unleak.cli:main"
+
+[tool.hatch.version]
+path = "src/unleak/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unleak"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
